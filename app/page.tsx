@@ -12,14 +12,13 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="border-b border-border">
-  <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-    <div className="flex items-center gap-2">
-      <Image src="/logo.png" alt="OnDeck logo" width={32} height={32} />
-      <span className="text-xl font-bold text-foreground">OnDeck</span>
-    </div>
-  </div>
-</header>
-
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Image src="/logo.png" alt="OnDeck logo" width={32} height={32} />
+            <span className="text-xl font-bold text-foreground">OnDeck</span>
+          </div>
+        </div>
+      </header>
 
       {/* Hero Section */}
       <section className="px-6 py-16 md:py-24">
@@ -47,7 +46,7 @@ export default function Home() {
       <section className="px-6 pb-24">
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-6">
           {/* Vendor Card */}
-          <Card className="enterprise-card hover:shadow-lg transition-shadow duration-300 border-2">
+          <Card className="enterprise-card hover:shadow-lg transition-shadow duration-300 border-2 flex flex-col justify-between">
             <CardHeader>
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                 <Building2 className="w-6 h-6 text-primary" />
@@ -58,7 +57,8 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-3">
+            <CardContent className="flex flex-col justify-between flex-1 space-y-4">
+              <div className="flex-grow" />
               <Link href="/vendor">
                 <Button
                   size="lg"
@@ -86,7 +86,7 @@ export default function Home() {
           </Card>
 
           {/* Admin Card */}
-          <Card className="enterprise-card hover:shadow-lg transition-shadow duration-300 border-2">
+          <Card className="enterprise-card hover:shadow-lg transition-shadow duration-300 border-2 flex flex-col justify-between">
             <CardHeader>
               <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                 <UserCheck className="w-6 h-6 text-primary" />
@@ -97,8 +97,9 @@ export default function Home() {
               </CardDescription>
             </CardHeader>
 
-            <CardContent className="space-y-3">
-              <Link href="/login">
+            <CardContent className="flex flex-col justify-between flex-1 space-y-4">
+              <div className="flex-grow" />
+              <Link href="/admin">
                 <Button
                   size="lg"
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground"
@@ -155,8 +156,7 @@ export default function Home() {
               </div>
               <h3 className="font-semibold mb-2 text-foreground">AI Risk Analysis</h3>
               <p className="text-sm text-muted-foreground">
-Gemini-powered narrative risk summaries with intelligent scoring
-
+                Gemini-powered narrative risk summaries with intelligent scoring
               </p>
             </div>
 

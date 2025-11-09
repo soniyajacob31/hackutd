@@ -1,21 +1,18 @@
 "use client"
 
 import type React from "react"
-
-import { useAuth } from "@/lib/auth-context"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { LogOut, Menu } from "lucide-react"
 import { useState } from "react"
+import { useRouter } from "next/navigation"
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuth()
-  const router = useRouter()
   const [sidebarOpen, setSidebarOpen] = useState(true)
+  const router = useRouter()
 
   const handleLogout = () => {
-    logout()
-    router.push("/login")
+    // redirect to homepage
+    router.push("/")
   }
 
   return (
@@ -44,11 +41,6 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="flex items-center gap-6">
-              <div className="text-right hidden sm:block">
-                <p className="text-sm font-medium">{user?.name}</p>
-                <p className="text-xs text-muted-foreground">{user?.role}</p>
-              </div>
-
               <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2">
                 <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Logout</span>
