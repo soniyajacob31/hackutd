@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { VendorOnboardingForm } from "@/components/vendor-onboarding-form";
+<<<<<<< HEAD
 import AIComplianceCard from "@/components/AIComplianceCard";
 
 export default function VendorPortal() {
@@ -16,6 +17,27 @@ export default function VendorPortal() {
     setVendorId(id);
     setSubmitted(true);
     setLoading(true);
+=======
+import { VendorResultsPage } from "@/components/vendor-results-page";
+import { VendorVerificationModal } from "@/components/VendorVerificationModal";
+
+export default function VendorPortal() {
+  const [submitted, setSubmitted] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [vendorId, setVendorId] = useState<string | null>(null);
+  const [showVerifyModal, setShowVerifyModal] = useState(false);
+
+  const handleFormSubmit = (id: string) => {
+    setVendorId(id);
+    setSubmitted(true);
+    setShowVerifyModal(true); // open modal after form submission
+  };
+
+  const handleVerified = () => {
+    setVerified(true);
+    setShowVerifyModal(false);
+  };
+>>>>>>> ca775b1 (camera)
 
     try {
       // Normally you’d fetch the vendor’s real data from Supabase
@@ -49,6 +71,7 @@ export default function VendorPortal() {
   // Reset back to onboarding form
   const handleReset = () => {
     setSubmitted(false);
+<<<<<<< HEAD
     setVendorId(null);
     setSummary("");
     setRiskScore(0);
@@ -78,7 +101,27 @@ export default function VendorPortal() {
             Back to Onboarding
           </button>
         </div>
+=======
+    setVerified(false);
+    setVendorId(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      {!submitted && <VendorOnboardingForm onSubmit={handleFormSubmit} />}
+
+      {/* Once verified, automatically show rest of portal */}
+      {submitted && verified && vendorId && (
+        <VendorResultsPage vendorId={vendorId} onReset={handleReset} />
+>>>>>>> ca775b1 (camera)
       )}
+
+      {/* Popup modal for identity verification */}
+      <VendorVerificationModal
+        open={showVerifyModal}
+        onOpenChange={setShowVerifyModal}
+        onVerified={handleVerified}
+      />
     </div>
   );
 }
