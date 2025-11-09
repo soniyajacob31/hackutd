@@ -1,5 +1,5 @@
 #!/bin/sh
-'''exec' "/Users/soniyajacob/Downloads/vs code/OnDeck/backend/.venv/bin/python3.12" "$0" "$@"
+'''exec' "/Users/soniyajacob/Downloads/downloads/vs code/OnDeck/backend/.venv/bin/python3.12" "$0" "$@"
 ' '''
 # -*- coding: utf-8 -*-
 import re
