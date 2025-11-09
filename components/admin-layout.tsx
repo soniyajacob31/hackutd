@@ -1,19 +1,36 @@
 "use client"
 
-import type React from "react"
+import { useRouter } from "next/navigation"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { LogOut, Menu } from "lucide-react"
-import { useState } from "react"
-import { useRouter } from "next/navigation"
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
   const router = useRouter()
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [checkedLogin, setCheckedLogin] = useState(false)
+  const [userEmail, setUserEmail] = useState("")
+
+  useEffect(() => {
+    const loggedIn = localStorage.getItem("isLoggedIn")
+    const email = localStorage.getItem("userEmail")
+
+    if (!loggedIn) {
+      router.replace("/login")
+    } else {
+      setUserEmail(email || "admin@example.com")
+      setCheckedLogin(true)
+    }
+  }, [router])
 
   const handleLogout = () => {
-    // redirect to homepage
-    router.push("/")
+    localStorage.removeItem("isLoggedIn")
+    localStorage.removeItem("userEmail")
+    setCheckedLogin(false)
+    router.replace("/login")
   }
+
+  if (!checkedLogin) return null
 
   return (
     <div className="min-h-screen bg-background text-foreground flex">
@@ -41,7 +58,16 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="flex items-center gap-6">
-              <Button variant="ghost" size="sm" onClick={handleLogout} className="gap-2">
+              <div className="hidden sm:block text-right">
+                <p className="text-sm font-medium">{userEmail}</p>
+                <p className="text-xs text-muted-foreground">Administrator</p>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleLogout}
+                className="gap-2 cursor-pointer"
+              >
                 <LogOut className="w-4 h-4" />
                 <span className="hidden sm:inline">Logout</span>
               </Button>
@@ -49,7 +75,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Content */}
+        {/* Dashboard Content */}
         <main className="flex-1 overflow-auto p-6">{children}</main>
       </div>
     </div>
