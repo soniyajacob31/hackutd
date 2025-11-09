@@ -149,3 +149,8 @@
     @apply transition-all duration-500 ease-out;
   }
 }
+
+/* Hide Next.js dev overlay icon */
+[data-nextjs-router] {
+  display: none !important;
+}
