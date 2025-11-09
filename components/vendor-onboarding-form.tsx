@@ -157,7 +157,7 @@ export function VendorOnboardingForm({ onSubmit }: { onSubmit: (id: string) => v
                     </label>
                     <Input
                       id="companyName"
-                      placeholder="Acme Corp"
+                      placeholder="OnDeck"
                       value={formData.companyName}
                       onChange={(e) => handleInputChange("companyName", e.target.value)}
                     />
@@ -169,7 +169,7 @@ export function VendorOnboardingForm({ onSubmit }: { onSubmit: (id: string) => v
                     </label>
                     <Input
                       id="emailDomain"
-                      placeholder="acmecorp.com"
+                      placeholder="contact@ondeck.ai"
                       value={formData.emailDomain}
                       onChange={(e) => handleInputChange("emailDomain", e.target.value)}
                     />
@@ -253,7 +253,7 @@ export function VendorOnboardingForm({ onSubmit }: { onSubmit: (id: string) => v
                     <Input
                       id="contactEmail"
                       type="email"
-                      placeholder="john@acmecorp.com"
+                      placeholder="john@ondeck.com"
                       value={formData.contactEmail}
                       onChange={(e) => handleInputChange("contactEmail", e.target.value)}
                     />
@@ -265,7 +265,7 @@ export function VendorOnboardingForm({ onSubmit }: { onSubmit: (id: string) => v
                     </label>
                     <Input
                       id="contactTitle"
-                      placeholder="Chief Compliance Officer"
+                      placeholder="Chief Executive Officer"
                       value={formData.contactTitle}
                       onChange={(e) => handleInputChange("contactTitle", e.target.value)}
                     />

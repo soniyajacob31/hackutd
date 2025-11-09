@@ -35,7 +35,7 @@ const QUEUE_ITEMS = [
   {
     id: "q4",
     vendorId: "v11",
-    vendorName: "Acme Corp",
+    vendorName: "OnDeck",
     type: "Full Onboarding",
     status: "queued",
     progress: 0,

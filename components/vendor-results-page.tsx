@@ -93,7 +93,7 @@ export function VendorResultsPage({ vendorId, onReset }: { vendorId: string; onR
           <Card className="glass-card border-white/10">
             <CardHeader>
               <CardTitle>Company Information</CardTitle>
-              <CardDescription>Submitted details</CardDescription>
+              <CardDescription>Submitted Details</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
@@ -138,7 +138,7 @@ export function VendorResultsPage({ vendorId, onReset }: { vendorId: string; onR
           <Card className="glass-card border-white/10">
             <CardHeader>
               <CardTitle>Contact Information</CardTitle>
-              <CardDescription>Primary contact</CardDescription>
+              <CardDescription>Primary Contact</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {vendor.contacts && vendor.contacts.length > 0 ? (
