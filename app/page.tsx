@@ -23,13 +23,13 @@ export default function Home() {
       {/* Hero Section */}
       <section className="px-6 py-16 md:py-24">
         <div className="max-w-5xl mx-auto text-center space-y-6">
-          <Badge
+          {/* <Badge
             variant="secondary"
             className="mb-4 bg-primary/10 text-primary border-primary/20"
           >
             <Sparkles className="w-3 h-3 mr-1" />
             AI-Powered Vendor Intelligence
-          </Badge>
+          </Badge> */}
 
           <h1 className="text-4xl md:text-6xl font-bold text-balance text-foreground">
             Trust starts before the contract
@@ -132,7 +132,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4 text-foreground">
-              Enterprise-Grade Security
+              Adaptive AI Security Layer
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
               Built with modern security standards and compliance requirements in mind
@@ -144,9 +144,9 @@ export default function Home() {
               <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
                 <Shield className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-semibold mb-2 text-foreground">Biometric Verification</h3>
+              <h3 className="font-semibold mb-2 text-foreground">Identity Intelligence</h3>
               <p className="text-sm text-muted-foreground">
-                Face recognition ensures identity authenticity
+                AI-powered identity validation for secure onboarding
               </p>
             </div>
 
@@ -164,7 +164,7 @@ export default function Home() {
               <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
                 <UserCheck className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="font-semibold mb-2 text-foreground">RBAC & Audit Trails</h3>
+              <h3 className="font-semibold mb-2 text-foreground">Smart Access Control</h3>
               <p className="text-sm text-muted-foreground">
                 Role-based access control with complete audit logging
               </p>

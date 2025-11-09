@@ -38,10 +38,34 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       {sidebarOpen && (
         <div className="w-64 bg-card/50 border-r border-border p-6 hidden lg:block">
           <div className="text-xl font-bold gradient-text mb-8">OnDeck Admin</div>
-          <div className="space-y-4 text-sm text-muted-foreground">
-            <p>Vendor Management System</p>
-            <p>Enterprise Edition</p>
-          </div>
+          <nav className="space-y-3 text-sm">
+  <button
+    onClick={() => window.dispatchEvent(new CustomEvent("changeTab", { detail: "overview" }))}
+    className="block w-full text-left text-muted-foreground hover:text-primary transition"
+  >
+    Overview
+  </button>
+  <button
+    onClick={() => window.dispatchEvent(new CustomEvent("changeTab", { detail: "vendors" }))}
+    className="block w-full text-left text-muted-foreground hover:text-primary transition"
+  >
+    Vendors
+  </button>
+  <button
+    onClick={() => window.dispatchEvent(new CustomEvent("changeTab", { detail: "queues" }))}
+    className="block w-full text-left text-muted-foreground hover:text-primary transition"
+  >
+    Processing
+  </button>
+  <button
+    onClick={() => window.dispatchEvent(new CustomEvent("changeTab", { detail: "audits" }))}
+    className="block w-full text-left text-muted-foreground hover:text-primary transition"
+  >
+    Audit Logs
+  </button>
+</nav>
+
+
         </div>
       )}
 

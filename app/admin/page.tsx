@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { AdminLayout } from "@/components/admin-layout"
 import { OverviewTab } from "@/components/admin/overview-tab"
 import { VendorsTab } from "@/components/admin/vendors-tab"
@@ -10,6 +10,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState("overview")
+
+  // 👇 add this hook right after useState
+  useEffect(() => {
+    const handleTabChange = (e: CustomEvent) => setActiveTab(e.detail)
+    window.addEventListener("changeTab", handleTabChange as EventListener)
+    return () => window.removeEventListener("changeTab", handleTabChange as EventListener)
+  }, [])
 
   return (
     <AdminLayout>
